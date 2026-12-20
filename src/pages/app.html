@@ -1,0 +1,88 @@
+<!--
+title: Dashboard · your $ANTPONETTE, ANT and Paw check
+description: Connect a wallet (address only, no signature) to see your $ANTPONETTE balance and share, an estimate of ANT per Pons payout, your ANT balance and a health read of every ANT-paired meme you hold.
+path: /app
+nav: app
+modules: /assets/js/app.js
+-->
+<section class="connect" data-view="connect">
+  <div class="wrap" style="display:grid;place-items:center">
+    <div class="connect__card rv">
+      <div class="connect__art" aria-hidden="true"><img src="/assets/img/hero-960.webp" width="960" height="600" alt=""></div>
+      <div class="connect__body">
+        <div class="mono kick"><i></i>Dashboard</div>
+        <h1>Your paw,<br><em class="s">your numbers.</em></h1>
+        <p>Connect a wallet to read your $ANTPONETTE share, your ANT and a health read of every ANT-paired meme you hold. <b>Address only:</b> no signature, no transaction, nothing to approve.</p>
+        <div class="wl" data-wallets>
+          <span class="skel" style="height:54px"></span><span class="skel" style="height:54px"></span><span class="skel" style="height:54px"></span>
+        </div>
+        <p class="fine" data-mobile-hint hidden>On a phone, open this page inside your wallet app's browser, or tap a wallet above to open it there.</p>
+        <div class="banner banner--warn" data-err hidden role="alert" style="margin:0"></div>
+        <div style="border-top:1px dashed var(--line);padding-top:14px;margin-top:2px">
+          <span class="mono lab">Or check any address</span>
+          <form class="lookup" data-lookup style="margin-top:10px">
+            <input class="inp" name="a" placeholder="0x… wallet address" autocomplete="off" spellcheck="false" aria-label="Wallet address to check">
+            <button class="btn btn--sm" type="submit">Check</button>
+          </form>
+        </div>
+        <p class="fine">Reads come from public Robinhood Chain RPCs and this site's API. Nothing is stored about your wallet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dash" data-view="dash" hidden>
+  <div class="wrap">
+    <div class="dash__head">
+      <div>
+        <div class="mono kick"><i></i><span data-d="mode">Dashboard</span></div>
+        <h1 data-d="hello">Your paw, your numbers.</h1>
+      </div>
+      <div class="who">
+        <span class="who__addr"><img data-d="wicon" src="/assets/img/coin-96.png" width="20" height="20" alt=""><span data-d="addr" translate="no">0x…</span><button class="btn btn--sm btn--ghost" type="button" data-d="copy" aria-label="Copy address">Copy</button></span>
+        <a class="btn btn--sm" data-d="explorer" href="#" target="_blank" rel="noopener">Explorer ↗</a>
+        <button class="btn btn--sm" type="button" data-act="other">Check another address</button>
+        <button class="btn btn--sm" type="button" data-act="connect" hidden>Connect wallet</button>
+        <button class="btn btn--sm btn--w" type="button" data-act="disconnect">Disconnect</button>
+      </div>
+    </div>
+
+    <form class="lookup card" data-lookup2 hidden style="margin-bottom:16px;padding:14px">
+      <input class="inp" name="a" placeholder="0x… any wallet address (read-only)" autocomplete="off" spellcheck="false" aria-label="Wallet address to check">
+      <button class="btn btn--sm btn--j" type="submit">Check</button>
+      <button class="btn btn--sm btn--ghost" type="button" data-act="mine" hidden>Back to my wallet</button>
+    </form>
+
+    <div class="banner banner--warn" data-banner="chain" hidden><span>Your wallet is on another network. Reads below work anyway; switch to Robinhood Chain (4663) to buy and trade.</span><button class="btn btn--sm btn--j" type="button" data-act="switch">Switch to Robinhood Chain</button></div>
+    <div class="banner banner--info" data-banner="view" hidden><span data-d="viewmsg">Read-only view of another address.</span><button class="btn btn--sm" type="button" data-act="mine">Back to my wallet</button></div>
+    <div class="banner banner--info" data-banner="pre" hidden><span>$ANTPONETTE is not live yet. Your balance, share and payout estimate switch on here by themselves at launch. ANT and the Paw check work now.</span><a class="btn btn--sm" href="/token">How to buy at launch</a></div>
+    <div class="banner banner--warn" data-banner="err" hidden role="alert"><span data-d="err">Something failed.</span><button class="btn btn--sm" type="button" data-act="reload">Try again</button></div>
+
+    <div class="dgrid">
+      <div class="card tile"><span class="mono lab">$ANTPONETTE balance</span><div class="v" data-d="bal">—</div><p data-d="balp">Read from the token contract</p></div>
+      <div class="card tile"><span class="mono lab">Share of supply</span><div class="v" data-d="share">—</div><p data-d="sharep">Your balance ÷ total supply</p></div>
+      <div class="card tile"><span class="mono lab">ANT per payout <span class="chip chip--ex" style="margin-left:6px">Estimate</span></span><div class="v" data-d="est">—</div><p data-d="estp">Your share × the average of the last 10 Pons payouts</p></div>
+      <div class="card tile"><span class="mono lab">ANT balance</span><div class="v" data-d="ant">—</div><p data-d="antp">The Robinhood stock token for Anthropic, PBC</p></div>
+      <div class="card tile"><span class="mono lab">ETH for gas</span><div class="v" data-d="eth">—</div><p>Robinhood Chain uses ETH for fees</p></div>
+      <div class="card tile"><span class="mono lab">Paw check</span><div class="v" data-d="pawn">—</div><p data-d="pawp">ANT-paired memes in this wallet</p></div>
+      <div class="card tile"><span class="mono lab">Meme bag value</span><div class="v" data-d="pawv">—</div><p>Balance × price on the ANT Radar</p></div>
+      <div class="card tile"><span class="mono lab">Catch the ant · best</span><div class="v" data-d="game">—</div><p data-d="gamep">On this device · <a class="jade" href="/game">Play</a></p></div>
+    </div>
+
+    <div class="sh" style="margin:56px 0 22px">
+      <div><div class="mono n">Paw check</div><h2 class="h2" style="font-size:clamp(28px,3vw,38px)">Every ANT-paired meme<br><span class="g">in this wallet, read.</span></h2></div>
+      <p>The wallet is checked against every token on the ANT Radar in one Multicall read. Each row carries the Radar's health read; <a class="jade" href="/radar#method">the rules are public</a>.</p>
+    </div>
+    <div class="tbl"><div class="tbl__scroll"><table class="paw">
+      <thead><tr><th>Token</th><th class="r">Balance</th><th class="r">Value</th><th class="r">24h</th><th class="r">Liquidity</th><th>Top 10</th><th>Health</th><th></th></tr></thead>
+      <tbody data-d="pawrows"><tr><td colspan="8"><span class="skel" style="width:50%"></span></td></tr></tbody>
+    </table></div></div>
+    <p class="note" data-d="pawnote">Scanning…</p>
+
+    <div class="method" style="margin-top:40px">
+      <div class="card"><span class="mono lab">How payouts reach you</span><h3>Pons pays holders in ANT</h3><p>Every $ANTPONETTE trade on Pons carries a fee. Pons sends the holders' part out in ANT on its own schedule. You do nothing: no claim, no staking. <a class="jade" href="/vault#payouts">See every payout</a>.</p></div>
+      <div class="card"><span class="mono lab">About the estimate</span><h3>A rough guide, not a promise</h3><p>It multiplies your share of supply by the average of the last 10 payouts. Pons decides the real split and timing, and amounts move with trading volume.</p></div>
+      <div class="card"><span class="mono lab">Privacy</span><h3>Address only</h3><p>Connecting asks your wallet for its address, nothing else. Disconnect drops it from this page and asks your wallet to forget the permission.</p></div>
+    </div>
+  </div>
+</section>

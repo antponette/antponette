@@ -1,0 +1,53 @@
+<!--
+title: ANT Radar · every meme paired with ANT
+description: A live board of every token paired with the ANT stock token on Robinhood Chain: age, liquidity, volume, top-holder share and a transparent health read.
+path: /radar
+nav: radar
+modules: /assets/js/radar.js
+-->
+<section class="phead phead--art">
+  <div class="phead__art" aria-hidden="true"><img src="/assets/img/hero-1536.webp" width="1536" height="960" alt="" data-art="antscope"></div>
+  <div class="wrap">
+    <div class="mono kick"><i></i>ANT Radar · live</div>
+    <h1 class="h1" data-split>Every meme paired with <em class="s">ANT.</em><br><span class="g">Who's running, who's rugging.</span></h1>
+    <p class="lede">Every token paired with the ANT stock token on Robinhood Chain, read from public pools. Each row gets a plain health read, and the rules are written out below. Click a row for the reasons, a 48 h chart and links.</p>
+    <div class="cta"><a class="btn btn--j" href="#board">Open the board ↓</a><a class="btn" href="#method">How the health read works</a><a class="btn btn--ghost" href="/docs/mcp">Use it from an AI agent (MCP)</a></div>
+  </div>
+</section>
+
+<section class="sec sec--tight" id="board" style="border-bottom:0"><div class="wrap" data-radar>
+  <div class="dgrid" style="margin-bottom:18px" data-sum>
+    <div class="card tile rv"><span class="mono lab">ANT price</span><div class="v" data-s="antPrice">—</div><p><span data-s="antChg">—</span> in 24h · deepest ANT/USDG pool</p></div>
+    <div class="card tile rv"><span class="mono lab">ANT volume, 24h</span><div class="v" data-s="antVol">—</div><p>ANT/USDG, ANT/WETH and other non-meme legs</p></div>
+    <div class="card tile rv"><span class="mono lab">ANT-paired memes</span><div class="v" data-s="tracked">—</div><p><span data-s="new24">—</span> new in 24h · <span data-s="memeVol">—</span> traded in 24h</p></div>
+    <div class="card tile rv"><span class="mono lab">Rug watch / Dead</span><div class="v"><span class="dn" data-s="rug">—</span> <small>/</small> <span data-s="dead">—</span></div><p><span data-s="pay">—</span> Pons tokens pay holders in ANT</p></div>
+  </div>
+  <div class="tools"><div class="tabs" data-tabs></div><input class="search" type="search" placeholder="Search symbol, name or 0x…" data-search aria-label="Search the radar"></div>
+  <div class="tbl"><div class="tbl__scroll"><table class="rt">
+    <thead><tr><th>Token</th><th class="c-x">Venue</th><th class="c-x"><button type="button" data-sort="age">Age</button></th><th class="r c-x2"><button type="button" data-sort="fdv">FDV</button></th><th class="r c-x2"><button type="button" data-sort="liquidity">Liquidity</button></th><th class="r"><button type="button" data-sort="volume">Vol 24h</button></th><th class="r"><button type="button" data-sort="change">24h</button></th><th class="c-x">Top 10</th><th>Health</th></tr></thead>
+    <tbody data-rows>
+      <tr><td colspan="9"><span class="skel" style="width:60%"></span></td></tr><tr><td colspan="9"><span class="skel" style="width:45%"></span></td></tr><tr><td colspan="9"><span class="skel" style="width:52%"></span></td></tr><tr><td colspan="9"><span class="skel" style="width:40%"></span></td></tr>
+    </tbody></table></div></div>
+  <div class="tools" style="margin-top:12px"><span class="note" style="margin:0" data-upd>Loading…</span><span class="note" style="margin:0">Refreshes every 60 s · click a column to sort</span></div>
+</div></section>
+
+<section class="sec" id="method"><div class="wrap">
+  <div class="sh">
+    <div><div class="mono n">Method · health read v1</div><h2 data-split>Six labels, fixed rules.<br><span class="g">No black box.</span></h2></div>
+    <p class="rv">The first rule that matches wins, top to bottom. Every row shows the exact numbers that triggered its label. A label is a signal from public data, not a verdict on anyone.</p>
+  </div>
+  <div class="rules rv">
+    <div><span class="chip chip--dead">Dead</span><p>Liquidity under <b>$500</b>, or 24 h volume under <b>$50</b> on a pool older than <b>48 h</b>.</p></div>
+    <div><span class="chip chip--rug">Rug watch</span><p>Price down <b>60%</b> or more in 24 h, or down <b>40%</b> or more in 6 h, or at least <b>30</b> sells and twice as many sells as buys while the price is down <b>25%</b> or more in 24 h.</p></div>
+    <div><span class="chip chip--hot">Hot</span><p>24 h volume of <b>$25K+</b> with the price up <b>15%+</b> and buys ≥ sells, or 24 h volume of <b>$50K+</b> that is at least <b>1.5×</b> its liquidity while the price is up.</p></div>
+    <div><span class="chip chip--quiet">Quiet</span><p>24 h volume under <b>$1K</b>.</p></div>
+    <div><span class="chip chip--thin">Thin</span><p>Liquidity under <b>$10K</b>, or the top 10 wallets hold <b>50%</b> or more of the supply (pool and contract wallets included, as reported by GeckoTerminal).</p></div>
+    <div><span class="chip">Steady</span><p>Everything else: real liquidity and trading without a red flag above.</p></div>
+    <div><span class="chip chip--wait">Waiting</span><p>No fresh read yet for this pool. It fills in within minutes; on this page your browser may fill it straight from GeckoTerminal (marked BROWSER).</p></div>
+  </div>
+  <div class="method" style="margin-top:28px">
+    <div class="card rv"><span class="mono lab">01 · Which pools</span><h3>Every pool with ANT on one side</h3><p>Discovered from GeckoTerminal's pool list for ANT and its newest pools, DexScreener's ANT pairs, and addresses visitors' browsers send in (checked against those sources before they count). ANT/USDG, ANT/WETH and stock-token legs feed the ANT price instead. Lookalike "ANT" tokens are dropped.</p></div>
+    <div class="card rv"><span class="mono lab">02 · Which numbers</span><h3>One row per token</h3><p>When a token has more than one ANT pool, the deepest pool sets price, FDV and change; liquidity, volume, buys and sells are summed across its ANT pools. Age is the oldest pool. Holders and top-10 share come from GeckoTerminal; Pons launch settings from the Pons API.</p></div>
+    <div class="card rv"><span class="mono lab">03 · How fresh</span><h3>About a minute</h3><p>The server refreshes at most once a minute while anyone is looking, within each source's rate limits (GeckoTerminal ≈ 30 calls a minute, shared). Each row says its source and how old it is. Same data in <a class="jade" href="/docs/api">the API</a> and <a class="jade" href="/docs/mcp">the MCP server</a>.</p></div>
+  </div>
+</div></section>

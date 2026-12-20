@@ -1,0 +1,34 @@
+<!--
+title: Catch the ant · 30-second browser game
+description: Catch golden ants, dodge the rugs, post your score. Weekly Top paws reset every Monday 00:00 UTC.
+path: /game
+nav: game
+modules: /assets/js/game-page.js
+-->
+<section class="phead phead--art phead--short">
+  <div class="phead__art" aria-hidden="true"><img src="/assets/img/hero-1536.webp" width="1536" height="960" alt="" data-art="antgame"></div>
+  <div class="wrap">
+    <div class="mono kick"><i></i>Catch the ant · week of <span data-week>—</span></div>
+    <h1 class="h1" data-split>Thirty seconds.<br><span class="g">How many ants?</span></h1>
+    <p class="lede">Move the paw with your mouse, finger or arrow keys. Golden ants are worth 1, jade ants 5, and every rug you touch costs 3 and freezes the paw for a moment. Post your score to the week's Top paws.</p>
+  </div>
+</section>
+
+<section class="sec sec--tight" style="border-bottom:0"><div class="wrap">
+  <div class="gamewrap gamewrap--full">
+    <div><div class="stage stage--big" data-stage></div>
+      <div class="legend"><span><i style="background:radial-gradient(circle at 35% 35%,#ffe7a6,#b48a35 60%,#6b4f1c)"></i>Golden ant +1</span><span><i style="background:radial-gradient(circle at 35% 35%,#f4fff9,#8fe3bf 55%,#2f5e4c)"></i>Jade ant +5</span><span><i style="background:#ff7a6b;border-radius:3px"></i>Rug −3 and a short freeze</span><span class="mono" style="font-size:11px;letter-spacing:.08em">Arrows / A D work too</span></div></div>
+    <div class="vstack">
+      <div class="card"><div class="card__h"><span class="mono">Top paws · this week</span></div><div class="lb" data-lb><div><span class="r">01</span><span class="nm"><span class="skel" style="width:50%"></span></span><span class="sc">—</span></div></div><p class="fine" data-best style="margin-top:12px;border-top:1px dashed var(--line);padding-top:12px">Your best on this device: —</p></div>
+      <div class="card"><div class="card__h"><span class="mono">Fair play</span></div>
+        <ul class="chk">
+          <li><span class="jade">✓</span> Every round starts a session on the server</li>
+          <li><span class="jade">✓</span> A score only counts after a full 30-second round</li>
+          <li><span class="jade">✓</span> One post per round, best score per name</li>
+          <li><span class="jade">✓</span> Week resets Monday 00:00 UTC</li>
+        </ul>
+        <p class="fine" style="margin-top:12px">Just for fun: no prizes, no tokens, no wallet needed. Names are checked for basic decency.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
