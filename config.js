@@ -14,7 +14,7 @@ window.ANTPONETTE = {
   feesRecipient: 'holders',            // Pons trading-fee share → holders, paid in ANT by Pons' own distributor
   links: {
     x: 'https://x.com/antponette',                             // https://x.com/antponette (launch.py x=…)
-    telegram: '',                      // https://t.me/antponette (launch.py tg=…)
+    telegram: 'https://t.me/antponette',                      // https://t.me/antponette (launch.py tg=…)
     github: 'https://github.com/antponette/antponette',                        // https://github.com/<org>/antponette (launch.py gh=…)
     pons: '',                          // empty = https://ponsfamily.com/launchpad/<contractAddress>
   },
