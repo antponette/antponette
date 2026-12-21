@@ -1,7 +1,7 @@
 /* Antponette · home page. */
 import { $, $$, F, countTo, reduce } from './core.js';
 import { mountRadar } from './radar-ui.js';
-import { mountPayouts, mountVault, paintVerify } from './money-ui.js';
+import { mountVault, paintVerify } from './money-ui.js';
 import { mountGame, mountLeaderboard } from './game.js';
 
 const S = (k) => $(`[data-s="${k}"]`);
@@ -14,8 +14,7 @@ function live(d) {
   countTo(S('rug'), d.counts ? d.counts['Rug watch'] : null, (v) => (v == null ? '—' : String(Math.round(v))));
 }
 mountRadar($('[data-radar]'), { limit: 6, onData: live });
-mountVault($('#vault'), { onData: (v) => { const el = S('vaultAnt'); if (el) el.textContent = v.set ? F.tok(v.ant ?? 0, 2) : '0.00'; }, moves: 4 });
-mountPayouts($('[data-pay]'), { rows: 7 });
+mountVault($('#vault'), { onData: (v) => { const el = S('vaultEth'); if (el) el.textContent = v.set && v.eth != null ? F.tok(v.eth, 4) : '—'; }, moves: 4 });
 mountGame($('[data-stage]'), { onPosted: () => lb && lb() });
 let lb = null; mountLeaderboard($('[data-lb]'), { n: 6 }).then((f) => (lb = f));
 paintVerify();

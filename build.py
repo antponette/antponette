@@ -9,7 +9,7 @@ import hashlib, html, json, os, re, shutil
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC, DIST = os.path.join(HERE, 'src'), os.path.join(HERE, 'dist')
 SITE = 'https://antponette.family'
-OG = '/assets/img/og-antponette-1221.jpg'
+OG = '/assets/img/og-antponette-1222.jpg'
 STATIC = ['assets', 'vendor', 'config.js', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
           '_headers', 'manifest.webmanifest']
 esc = lambda s: html.escape(str(s), quote=True)

@@ -7,7 +7,6 @@ const EXPLORER = 'https://robinhoodchain.blockscout.com';
 const ANT = '0xbbb6c29bcc3a1028a2b54310df73f4f7a3bcb373';
 const USDG = '0x5fc5360d0400a0fd4f2af552add042d716f1d168';
 const WETH = '0x0bd7d308f8e1639fab988df18a8011f41eacad73';
-const EXAMPLE_PONS = '0x3ddeea73a656cb789d5cd70f292071b14e9d8579';   // Clawd: holder payouts in ANT, shown as EXAMPLE before our CA exists
 const SITE_URL = 'https://antponette.family';
 const SYMBOL = 'ANTPONETTE';
 const VERSION = '1.0.0';
@@ -106,7 +105,9 @@ function parseConfigJs(txt) {
   const str = (k) => { const m = txt.match(new RegExp('\\b' + k + "\\s*:\\s*'([^']*)'")); return m ? m[1] : ''; };
   const block = (txt.match(/\bteam\s*:\s*\[([\s\S]*?)\]/) || ['', ''])[1];
   const team = [...block.matchAll(/address\s*:\s*'(0x[0-9a-fA-F]{40})'\s*,\s*label\s*:\s*'([^']*)'/g)].map((m) => ({ address: m[1].toLowerCase(), label: cleanStr(m[2], 40) || 'Team wallet' }));
-  return { ca: lowAddr(str('contractAddress')), vault: lowAddr(str('vault')), team, launchAt: cleanStr(str('launchAt'), 40) };
+  const tm = txt.match(/\bcreatorTaxBps\s*:\s*(\d+)/);
+  return { ca: lowAddr(str('contractAddress')), vault: lowAddr(str('vault')), team, launchAt: cleanStr(str('launchAt'), 40),
+    taxBps: tm ? +tm[1] : null, feesRecipient: cleanStr(str('feesRecipient'), 20) || null, quote: cleanStr(str('quote'), 12) || null };
 }
 function cfgFromEnv(env) {
   const team = [];
@@ -115,7 +116,7 @@ function cfgFromEnv(env) {
     const ad = lowAddr(a || '');
     if (ad) team.push({ address: ad, label: cleanStr(l.join(':'), 40) || 'Team wallet' });
   }
-  return { ca: lowAddr(env.TOKEN_CA || ''), vault: lowAddr(env.VAULT || ''), team, launchAt: cleanStr(env.LAUNCH_AT || '', 40) };
+  return { ca: lowAddr(env.TOKEN_CA || ''), vault: lowAddr(env.VAULT || ''), team, launchAt: cleanStr(env.LAUNCH_AT || '', 40), taxBps: null, feesRecipient: null, quote: null };
 }
 async function cfg(env) {
   if (CFG_MEMO.v && Date.now() - CFG_MEMO.t < 15000) return CFG_MEMO.v;
@@ -125,7 +126,8 @@ async function cfg(env) {
     if (r.ok) { const txt = await r.text(); if (txt.includes('window.ANTPONETTE')) v = parseConfigJs(txt); }
   } catch (e) {}
   const e = cfgFromEnv(env);
-  v = v ? { ca: v.ca || e.ca, vault: v.vault || e.vault, team: v.team.length ? v.team : e.team, launchAt: v.launchAt || e.launchAt } : e;
+  v = v ? { ca: v.ca || e.ca, vault: v.vault || e.vault, team: v.team.length ? v.team : e.team, launchAt: v.launchAt || e.launchAt,
+    taxBps: v.taxBps ?? e.taxBps, feesRecipient: v.feesRecipient || e.feesRecipient, quote: v.quote || e.quote } : e;
   CFG_MEMO = { t: Date.now(), v };
   return v;
 }

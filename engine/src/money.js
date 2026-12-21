@@ -1,42 +1,50 @@
-/* ANTPONETTE engine · Paw payouts (Pons holder payouts in ANT), the Cat Vault (creator wallet, RPC balances), ANT price, public config. */
+/* ANTPONETTE engine · Pons launch settings (read live), the Cat Vault (creator wallet, RPC balances), ANT price, public config.
+   $ANTPONETTE launched on Pons paired with ETH, fees recipient = creator: the 2% creator tax goes to the Cat Vault. No holder payouts. */
 
-async function payoutsView(env, tokenArg) {
+const pct = (bps) => (bps == null ? null : bps / 100);
+function expectedOf(c) { return { recipient: c.feesRecipient, creatorTaxBps: c.taxBps, quote: c.quote, creatorRecipient: c.vault }; }
+
+async function ponsView(env, tokenArg) {
   const c = await cfg(env);
-  let addr = c.ca || EXAMPLE_PONS, example = !c.ca;
+  let addr = c.ca;
   if (tokenArg) {
     const t = lowAddr(tokenArg);
     if (!t) throw new E(400, 'bad_address', 'token must be 0x + 40 hex.');
-    addr = t; example = !c.ca && t === EXAMPLE_PONS;
-    if (c.ca && t === c.ca) example = false;
+    addr = t;
   }
-  return cached('payouts:' + addr, 90000, async () => {
-    const [l, p] = await Promise.all([ponsLaunch(addr), ponsPayouts(addr)]);
-    const key = 'payouts:' + addr;
+  if (!addr) throw new E(404, 'not_found', 'No token set yet.');
+  const ours = !!c.ca && addr === c.ca;
+  return cached('pons:' + addr, 90000, async () => {
+    const key = 'pons:' + addr;
+    const l = await ponsLaunch(addr);
     if (!l) {
       const old = await metaGet(env, key);
       if (old) return { ...jp(old.v, {}), stale: true };
-      if (c.ca && addr === c.ca) return { example: false, pending: true, token: { address: addr }, note: 'Pons has not indexed this token yet. Payouts appear here as soon as it does.' };
+      if (ours) return { ours, pending: true, token: { address: addr }, note: 'Pons did not answer. Try again in a minute.' };
       throw new E(404, 'not_found', 'Pons does not know this token.');
     }
-    const recent = (p || []).filter((x) => x.to === 'holders');
-    const now = nowS();
-    const last24 = recent.filter((x) => x.at && now - x.at < DAY);
-    const last10 = recent.slice(0, 10);
-    const avg = last10.length ? last10.reduce((a, x) => a + (x.ant || 0), 0) / last10.length : null;
-    let gaps = [];
-    for (let i = 1; i < Math.min(recent.length, 21); i++) if (recent[i - 1].at && recent[i].at) gaps.push(recent[i - 1].at - recent[i].at);
-    gaps = gaps.filter((g) => g > 0).sort((a, b) => a - b);
+    const settings = { recipient: l.fees.recipient, creatorTaxBps: l.creatorTaxBps, creatorTaxPct: pct(l.creatorTaxBps), creatorRecipient: l.fees.creatorRecipient, distributor: l.fees.distributor };
     const v = {
-      example, label: example ? 'EXAMPLE — how Pons holder payouts look (Clawd)' : null,
-      token: { address: addr, name: l.name, symbol: l.symbol, stage: l.stage, quote: l.quote, supply: l.supply, created: l.created, deployer: l.deployer },
-      settings: { recipient: l.fees.recipient, creatorTaxBps: l.creatorTaxBps, creatorRecipient: l.fees.creatorRecipient, distributor: l.fees.distributor },
-      totals: { payouts: l.fees.payouts, distributedAnt: l.quote === 'ANT' ? l.fees.distributedQuote : null, distributedQuote: l.fees.distributedQuote,
-        lastPayoutAt: l.fees.lastPayoutAt, antUsd: l.quote === 'ANT' ? l.quoteUsd : null },
-      window: { last24hCount: last24.length, last24hAnt: sig(last24.reduce((a, x) => a + (x.ant || 0), 0), 6), avgAntLast10: sig(avg, 6),
-        medianGapSec: gaps.length ? gaps[Math.floor(gaps.length / 2)] : null },
-      recent: recent.slice(0, 20).map((x) => ({ ant: sig(x.ant, 6), usd: r2(x.usd), at: x.at, tx: x.tx })),
-      source: 'ponsfamily.com/api/launches/' + addr, updated: now,
+      ours,
+      token: { address: addr, name: l.name, symbol: l.symbol, protocol: l.protocol, stage: l.stage, quote: l.quote, priceUsd: l.priceUsd, supply: l.supply, created: l.created, deployer: l.deployer },
+      settings,
+      holderPayouts: l.fees.recipient === 'holders',
+      totals: { payouts: l.fees.payouts, distributedQuote: l.fees.distributedQuote, lastPayoutAt: l.fees.lastPayoutAt },
+      source: 'ponsfamily.com/api/launches/' + addr, updated: nowS(),
     };
+    if (ours) {
+      const ex = expectedOf(c);
+      v.expected = ex;
+      v.checks = {
+        recipient: ex.recipient ? settings.recipient === ex.recipient : null,
+        creatorTaxBps: ex.creatorTaxBps != null ? settings.creatorTaxBps === ex.creatorTaxBps : null,
+        quote: ex.quote ? l.quote === ex.quote : null,
+        creatorRecipient: ex.creatorRecipient ? settings.creatorRecipient === ex.creatorRecipient : null,
+      };
+      v.note = settings.recipient === 'creator'
+        ? 'Fees recipient is creator: the ' + pct(settings.creatorTaxBps) + '% creator tax goes to the Cat Vault (' + settings.creatorRecipient + '). There is no holder distributor and there are no holder payouts.'
+        : 'Read live from Pons.';
+    }
     try { await metaSet(env, key, JSON.stringify(v)); } catch (e) {}
     return v;
   });
@@ -44,18 +52,21 @@ async function payoutsView(env, tokenArg) {
 
 async function vaultView(env) {
   const c = await cfg(env);
-  const team = c.team.map((t) => ({ ...t, explorer: `${EXPLORER}/address/${t.address}` }));
-  if (!c.vault) return { set: false, address: null, team, note: 'The Cat Vault address is published here before launch.' };
+  const team = c.team.map((t) => ({ ...t, explorer: EXPLORER + '/address/' + t.address }));
+  if (!c.vault) return { set: false, address: null, team, note: 'The Cat Vault address is not set.' };
   return cached('vault', 30000, async () => {
     const calls = [{ method: 'eth_getBalance', params: [c.vault, 'latest'] }, balCall(ANT, c.vault)];
     if (c.ca) calls.push(balCall(c.ca, c.vault), { method: 'eth_call', params: [{ to: c.ca, data: '0x18160ddd' }, 'latest'] });
     const r = await rpc(calls);
-    const out = { set: true, address: c.vault, explorer: `${EXPLORER}/address/${c.vault}`, eth: sig(units(hexBig(r[0])), 8), ant: sig(units(hexBig(r[1])), 8),
-      token: c.ca ? sig(units(hexBig(r[2])), 10) : null, tokenSupply: c.ca ? sig(units(hexBig(r[3])), 12) : null, team, updated: nowS() };
+    const out = { set: true, address: c.vault, explorer: EXPLORER + '/address/' + c.vault, eth: sig(units(hexBig(r[0])), 8), ant: sig(units(hexBig(r[1])), 8),
+      token: c.ca ? sig(units(hexBig(r[2])), 10) : null, tokenSupply: c.ca ? sig(units(hexBig(r[3])), 12) : null,
+      role: 'Deployer and Pons creator recipient of $' + SYMBOL, creatorTaxBps: c.taxBps, creatorTaxPct: pct(c.taxBps), feesRecipient: c.feesRecipient, quote: c.quote,
+      note: 'The Cat Vault receives the ' + pct(c.taxBps) + '% creator tax on $' + SYMBOL + ' trades. It is the project\'s own wallet. There are no holder payouts.',
+      team, updated: nowS() };
     if (c.ca) {
       try {
         const l = await cached('ponsl:' + c.ca, 120000, () => ponsLaunch(c.ca));
-        if (l) out.pons = { creatorRecipient: l.fees.creatorRecipient, creatorTaxBps: l.creatorTaxBps, recipient: l.fees.recipient, matchesVault: l.fees.creatorRecipient === c.vault };
+        if (l) out.pons = { creatorRecipient: l.fees.creatorRecipient, creatorTaxBps: l.creatorTaxBps, recipient: l.fees.recipient, quote: l.quote, matchesVault: l.fees.creatorRecipient === c.vault };
       } catch (e) {}
     }
     return out;
@@ -72,6 +83,6 @@ async function antView(env, ctx) {
 
 async function publicConfig(env) {
   const c = await cfg(env);
-  return { chainId: CHAIN_ID, token: c.ca, buy: c.ca ? 'https://ponsfamily.com/launchpad/' + c.ca : null, vault: c.vault, team: c.team, ant: ANT,
-    example: { payouts: EXAMPLE_PONS }, explorer: EXPLORER, version: VERSION };
+  return { chainId: CHAIN_ID, token: c.ca, buy: c.ca ? 'https://ponsfamily.com/launchpad/' + c.ca : null, quote: c.quote, vault: c.vault,
+    creatorTaxBps: c.taxBps, feesRecipient: c.feesRecipient, holderPayouts: false, team: c.team, ant: ANT, explorer: EXPLORER, version: VERSION };
 }

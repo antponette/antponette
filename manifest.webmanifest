@@ -1,7 +1,7 @@
 {
   "name": "Antponette · ANT Radar",
   "short_name": "Antponette",
-  "description": "The cat that only holds ANT. ANT Radar, Paw payouts, Cat Vault.",
+  "description": "The cat that only holds ANT. ANT Radar, Cat Vault, Catch the ant."
   "start_url": "/app",
   "display": "standalone",
   "background_color": "#0a0a0b",

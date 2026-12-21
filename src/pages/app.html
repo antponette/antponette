@@ -1,6 +1,6 @@
 <!--
 title: Dashboard · your $ANTPONETTE, ANT and Paw check
-description: Connect a wallet (address only, no signature) to see your $ANTPONETTE balance and share, an estimate of ANT per Pons payout, your ANT balance and a health read of every ANT-paired meme you hold.
+description: Connect a wallet (address only, no signature) to see your $ANTPONETTE balance, share and value, your ANT and ETH balances and a health read of every ANT-paired meme you hold.
 path: /app
 nav: app
 modules: /assets/js/app.js
@@ -55,13 +55,13 @@ modules: /assets/js/app.js
 
     <div class="banner banner--warn" data-banner="chain" hidden><span>Your wallet is on another network. Reads below work anyway; switch to Robinhood Chain (4663) to buy and trade.</span><button class="btn btn--sm btn--j" type="button" data-act="switch">Switch to Robinhood Chain</button></div>
     <div class="banner banner--info" data-banner="view" hidden><span data-d="viewmsg">Read-only view of another address.</span><button class="btn btn--sm" type="button" data-act="mine">Back to my wallet</button></div>
-    <div class="banner banner--info" data-banner="pre" hidden><span>$ANTPONETTE is not live yet. Your balance, share and payout estimate switch on here by themselves at launch. ANT and the Paw check work now.</span><a class="btn btn--sm" href="/token">How to buy at launch</a></div>
+    <div class="banner banner--info" data-banner="pre" hidden><span>The $ANTPONETTE contract could not be read. ANT, ETH and the Paw check still work.</span><a class="btn btn--sm" href="/token">How to buy</a></div>
     <div class="banner banner--warn" data-banner="err" hidden role="alert"><span data-d="err">Something failed.</span><button class="btn btn--sm" type="button" data-act="reload">Try again</button></div>
 
     <div class="dgrid">
       <div class="card tile"><span class="mono lab">$ANTPONETTE balance</span><div class="v" data-d="bal">—</div><p data-d="balp">Read from the token contract</p></div>
       <div class="card tile"><span class="mono lab">Share of supply</span><div class="v" data-d="share">—</div><p data-d="sharep">Your balance ÷ total supply</p></div>
-      <div class="card tile"><span class="mono lab">ANT per payout <span class="chip chip--ex" style="margin-left:6px">Estimate</span></span><div class="v" data-d="est">—</div><p data-d="estp">Your share × the average of the last 10 Pons payouts</p></div>
+      <div class="card tile"><span class="mono lab">$ANTPONETTE value</span><div class="v" data-d="est">—</div><p data-d="estp">Your balance × the latest Pons price</p></div>
       <div class="card tile"><span class="mono lab">ANT balance</span><div class="v" data-d="ant">—</div><p data-d="antp">The Robinhood stock token for Anthropic, PBC</p></div>
       <div class="card tile"><span class="mono lab">ETH for gas</span><div class="v" data-d="eth">—</div><p>Robinhood Chain uses ETH for fees</p></div>
       <div class="card tile"><span class="mono lab">Paw check</span><div class="v" data-d="pawn">—</div><p data-d="pawp">ANT-paired memes in this wallet</p></div>
@@ -80,8 +80,8 @@ modules: /assets/js/app.js
     <p class="note" data-d="pawnote">Scanning…</p>
 
     <div class="method" style="margin-top:40px">
-      <div class="card"><span class="mono lab">How payouts reach you</span><h3>Pons pays holders in ANT</h3><p>Every $ANTPONETTE trade on Pons carries a fee. Pons sends the holders' part out in ANT on its own schedule. You do nothing: no claim, no staking. <a class="jade" href="/vault#payouts">See every payout</a>.</p></div>
-      <div class="card"><span class="mono lab">About the estimate</span><h3>A rough guide, not a promise</h3><p>It multiplies your share of supply by the average of the last 10 payouts. Pons decides the real split and timing, and amounts move with trading volume.</p></div>
+      <div class="card"><span class="mono lab">Fees</span><h3>No holder payouts</h3><p>$ANTPONETTE is paired with ETH on Pons. The 2% creator fee goes to the Cat Vault, the project's own public wallet, not to holders. <a class="jade" href="/vault">See the vault</a>.</p></div>
+      <div class="card"><span class="mono lab">About the value</span><h3>A snapshot, not a quote</h3><p>It multiplies your balance by the latest price Pons reports. Thin markets move fast, and selling a large bag moves the price.</p></div>
       <div class="card"><span class="mono lab">Privacy</span><h3>Address only</h3><p>Connecting asks your wallet for its address, nothing else. Disconnect drops it from this page and asks your wallet to forget the permission.</p></div>
     </div>
   </div>

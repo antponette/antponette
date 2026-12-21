@@ -6,7 +6,7 @@ const MCP_TOOLS = [
   { name: 'ant_radar', title: 'ANT Radar', annotations: RO,
     description: 'Every token paired with ANT (the Robinhood stock token for Anthropic, PBC) on Robinhood Chain, with liquidity, 24h volume, price change, age, holders and a transparent health read (Hot, Steady, Thin, Quiet, Rug watch, Dead). Method: https://antponette.family/radar#method',
     inputSchema: { type: 'object', additionalProperties: false, properties: {
-      filter: { type: 'string', enum: ['all', 'new', 'hot', 'steady', 'thin', 'quiet', 'rug_watch', 'dead', 'pons', 'payouts'], description: 'new = pool younger than 24h; pons = launched on Pons; payouts = Pons tokens that pay holders in ANT. Default all.' },
+      filter: { type: 'string', enum: ['all', 'new', 'hot', 'steady', 'thin', 'quiet', 'rug_watch', 'dead', 'pons', 'payouts'], description: 'new = pool younger than 24h; pons = launched on Pons; payouts = other ANT-paired Pons tokens whose launch pays their holders in ANT. Default all.' },
       sort: { type: 'string', enum: ['volume', 'liquidity', 'fdv', 'age', 'change', 'holders'], description: 'Default volume (24h).' },
       query: { type: 'string', description: 'Match symbol, name or address prefix' },
       limit: { type: 'integer', minimum: 1, maximum: 100, description: '1 to 100. Default 25.' } } } },
@@ -17,12 +17,12 @@ const MCP_TOOLS = [
   { name: 'ant_price', title: 'ANT price', annotations: RO,
     description: 'ANT stock token on Robinhood Chain: USD price from its deepest USDG pool, 24h volume and liquidity across the ANT/USDG, ANT/WETH and other non-meme legs, plus the 24h volume of ANT-paired memes.',
     inputSchema: { type: 'object', additionalProperties: false, properties: {} } },
-  { name: 'paw_payouts', title: 'Paw payouts', annotations: RO,
-    description: 'Pons holder payouts in ANT for $ANTPONETTE (before its contract exists: Clawd, labelled EXAMPLE), or for any Pons token you pass: settings (recipient, creator tax), totals, last 24h and the 20 most recent payouts with transactions.',
+  { name: 'pons_settings', title: 'Pons launch settings', annotations: RO,
+    description: 'Pons launch settings read live from the Pons API for $ANTPONETTE (or any Pons token you pass): protocol, stage, quote token, fees recipient, creator tax and creator recipient. For $ANTPONETTE it also checks them against the site config (quote ETH, fees recipient creator, 2% creator tax to the Cat Vault).',
     inputSchema: { type: 'object', additionalProperties: false, properties: {
       token: { type: 'string', description: 'Optional Pons token address. Default $ANTPONETTE.' } } } },
   { name: 'cat_vault', title: 'Cat Vault', annotations: RO,
-    description: 'The Cat Vault is the $ANTPONETTE creator wallet that receives the 2.9% creator tax. Returns its address, live ETH / ANT / $ANTPONETTE balances read from the chain, and the team wallets.',
+    description: 'The Cat Vault is the $ANTPONETTE deployer and creator wallet that receives the 2% creator tax. Returns its address, live ETH / ANT / $ANTPONETTE balances read from the chain, and the Pons settings check.',
     inputSchema: { type: 'object', additionalProperties: false, properties: {} } },
 ];
 const compactPair = (r) => ({ symbol: r.symbol, name: r.name, token: r.token, pool: r.pool, dex: r.dex, pools: r.pools, age_hours: r.age_h, fdv_usd: r.fdv,
@@ -42,7 +42,7 @@ async function mcpTool(env, ctx, name, a) {
     return { ...d, pair: d.pair ? compactPair(d.pair) : null, method: SITE_URL + '/radar#method' };
   }
   if (name === 'ant_price') return antView(env, ctx);
-  if (name === 'paw_payouts') return payoutsView(env, a.token);
+  if (name === 'pons_settings' || name === 'paw_payouts') return ponsView(env, a.token);
   if (name === 'cat_vault') return vaultView(env);
   throw new E(400, 'bad_request', 'Unknown tool: ' + name);
 }
@@ -58,7 +58,7 @@ async function mcpOne(env, ctx, msg) {
     case 'initialize':
       return ok({ protocolVersion: MCP_VERSIONS.includes(p.protocolVersion) ? p.protocolVersion : MCP_VERSIONS[1], capabilities: { tools: { listChanged: false } },
         serverInfo: { name: 'antponette', title: 'Antponette · ANT Radar', version: VERSION },
-        instructions: 'Read-only data about memes paired with ANT (the Robinhood stock token for Anthropic, PBC) on Robinhood Chain: the ANT Radar with a documented health read, ANT price, Pons holder payouts in ANT and the $ANTPONETTE Cat Vault. Numbers come from DexScreener, GeckoTerminal, Pons and the chain; each answer says when it was updated. Health reads are signals from public data, not verdicts.' });
+        instructions: 'Read-only data about memes paired with ANT (the Robinhood stock token for Anthropic, PBC) on Robinhood Chain: the ANT Radar with a documented health read and ANT price, plus $ANTPONETTE (a cat meme paired with ETH on Pons): its live Pons settings and the Cat Vault, the creator wallet that receives the 2% creator tax. Numbers come from DexScreener, GeckoTerminal, Pons and the chain; each answer says when it was updated. Health reads are signals from public data, not verdicts.' });
     case 'ping': return ok({});
     case 'tools/list': return ok({ tools: MCP_TOOLS });
     case 'tools/call': {

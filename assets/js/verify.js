@@ -4,12 +4,11 @@ import { paintVerify } from './money-ui.js';
 
 paintVerify();
 const host = location.origin;
-const ex = '0x3ddeea73a656cb789d5cd70f292071b14e9d8579';
 const CURLS = [
   ['ANT Radar · every ANT-paired meme', `curl -s "${host}/api/radar?limit=20&sort=volume"`],
   ['One token or pool', `curl -s "${host}/api/pair/0x<token or pool address>"`],
   ['ANT price and volume', `curl -s "${host}/api/ant"`],
-  ['Paw payouts (Pons)', `curl -s "${host}/api/payouts"`],
+  ['$ANTPONETTE Pons settings', `curl -s "${host}/api/pons"`],
   ['Cat Vault balance', `curl -s "${host}/api/vault"`],
   ['Public config', `curl -s "${host}/api/config"`],
   ['Top paws this week', `curl -s "${host}/api/game/top"`],
@@ -23,28 +22,21 @@ const P = (k) => $(`[data-ps="${k}"]`);
 const ok = (k, good, txt) => { const el = P(k); if (!el) return; el.className = good == null ? 'mute' : good ? 'jade' : 'dn'; el.textContent = good == null ? (txt || '') : good ? '✓ ' + (txt || 'as set') : '✕ ' + (txt || 'differs'); };
 async function pons() {
   try {
-    const d = await api('/api/payouts', { key: 'v-pons' });
-    const s = d.settings || {}, t = d.token || {}, tot = d.totals || {};
-    P('ex').hidden = !d.example; P('note').hidden = !d.example;
-    P('title').textContent = d.example ? 'Pons launch settings · example token' : 'Pons launch settings · $ANTPONETTE';
-    if (d.pending) { P('src').textContent = 'Pons has not indexed $ANTPONETTE yet. This fills in as soon as it does.'; return; }
-    P('recipient').textContent = s.recipient || '—'; ok('recipientOk', s.recipient ? s.recipient === 'holders' : null, 'expected: holders');
+    const d = await api('/api/pons', { key: 'v-pons' });
+    const s = d.settings || {}, t = d.token || {}, c = cfg();
+    if (d.pending) { P('src').textContent = d.note || 'Pons did not answer. Try again in a minute.'; return; }
+    P('title').textContent = 'Pons launch settings · $ANTPONETTE';
+    const rc = c.feesRecipient || 'creator', tx = c.creatorTaxBps, qt = c.quote || 'ETH';
+    P('recipient').textContent = s.recipient || '—'; ok('recipientOk', s.recipient ? s.recipient === rc : null, 'expected: ' + rc);
     P('tax').textContent = s.creatorTaxBps != null ? s.creatorTaxBps + ' bps (' + (s.creatorTaxBps / 100) + '%)' : '—';
-    const tx = cfg().creatorTaxBps;
-    if (d.example) ok('taxOk', null, `$ANTPONETTE: ${tx} bps`); else ok('taxOk', s.creatorTaxBps === tx, `expected: ${tx} bps`);
-    P('quote').textContent = t.quote || '—'; ok('quoteOk', t.quote ? t.quote === 'ANT' : null, 'expected: ANT');
+    ok('taxOk', s.creatorTaxBps != null ? s.creatorTaxBps === tx : null, `expected: ${tx} bps`);
+    P('quote').textContent = t.quote || '—'; ok('quoteOk', t.quote ? t.quote === qt : null, 'expected: ' + qt);
     P('creator').innerHTML = s.creatorRecipient ? `<a class="jade" href="${EXPLORER()}/address/${esc(s.creatorRecipient)}" target="_blank" rel="noopener">${esc(F.short(s.creatorRecipient))} ↗</a>` : '—';
-    const v = cfg().vault;
-    if (d.example) ok('creatorOk', null, 'example token'); else ok('creatorOk', ADDR.test(v || '') && s.creatorRecipient ? s.creatorRecipient.toLowerCase() === v.toLowerCase() : null, 'expected: Cat Vault');
-    P('payouts').textContent = tot.payouts != null ? F.n(tot.payouts, 0) + (tot.distributedAnt != null ? ' · ' + F.tok(tot.distributedAnt, 2) + ' ANT' : '') : '—';
+    const v = c.vault;
+    ok('creatorOk', ADDR.test(v || '') && s.creatorRecipient ? s.creatorRecipient.toLowerCase() === v.toLowerCase() : null, 'expected: Cat Vault');
+    P('protocol').textContent = t.protocol || '—';
     P('stage').textContent = t.stage || '—';
-    P('src').innerHTML = `Source: <a class="jade" href="https://ponsfamily.com/api/launches/${esc(t.address || ex)}" target="_blank" rel="noopener">ponsfamily.com/api/launches/${esc(F.short(t.address || ex))} ↗</a> · read ${F.ago(d.updated)}`;
-    // distributor row
-    const dr = $('[data-vr="dist"]'), da = $('[data-vra="dist"]');
-    if (s.distributor && ADDR.test(s.distributor) && !d.example) {
-      dr.textContent = s.distributor; dr.classList.remove('soon');
-      da.innerHTML = `<a class="chip" href="${EXPLORER()}/address/${esc(s.distributor)}" target="_blank" rel="noopener">Explorer ↗</a>`;
-    }
+    P('src').innerHTML = `Source: <a class="jade" href="https://ponsfamily.com/api/launches/${esc(t.address)}" target="_blank" rel="noopener">ponsfamily.com/api/launches/${esc(F.short(t.address))} ↗</a> · read ${F.ago(d.updated)}`;
   } catch (e) { if (!e.superseded) P('src').textContent = 'Pons did not answer: ' + e.message; }
 }
 pons();

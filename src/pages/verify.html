@@ -10,34 +10,32 @@ modules: /assets/js/verify.js
 <section class="sec sec--tight" id="addresses"><div class="wrap">
   <div class="sh">
     <div><div class="mono n">01 · Addresses</div><h2 class="h2">Every wallet, in one list.</h2></div>
-    <p class="rv">Open each one on the Robinhood Chain explorer. Wallets marked "published before launch" are filled in before the first trade.</p>
+    <p class="rv">Open each one on the Robinhood Chain explorer.</p>
   </div>
   <div class="ver rv" data-ver>
-    <div><div><b>$ANTPONETTE</b><small>The token</small></div><code class="soon" data-vr="token">On the homepage hero at launch</code><span class="ver__a" data-vra="token"></span></div>
-    <div><div><b>Cat Vault</b><small>Creator wallet · 2.9% creator tax</small></div><code data-vr="vault">Published before launch</code><span class="ver__a" data-vra="vault"></span></div>
-    <div><div><b>Team wallets</b><small>Every dev wallet</small></div><code data-vr="team">Published before launch</code><span class="ver__a" data-vra="team"></span></div>
-    <div><div><b>Pons distributor</b><small>Pays holders in ANT</small></div><code data-vr="dist">Shown once Pons creates the launch</code><span class="ver__a" data-vra="dist"></span></div>
-    <div><div><b>ANT</b><small>Stock token it pairs with</small></div><code>0xbbb6c29bcc3a1028a2b54310df73f4f7a3bcb373</code><span class="ver__a"><a class="chip" href="https://robinhoodchain.blockscout.com/token/0xbbb6c29bcc3a1028a2b54310df73f4f7a3bcb373" target="_blank" rel="noopener">Explorer ↗</a><button class="chip" type="button" data-copy="0xbbb6c29bcc3a1028a2b54310df73f4f7a3bcb373"><span data-lbl>Copy</span></button></span></div>
+    <div><div><b>$ANTPONETTE</b><small>The token</small></div><code class="soon" data-vr="token">Shown in the homepage hero</code><span class="ver__a" data-vra="token"></span></div>
+    <div><div><b>Cat Vault</b><small>Creator wallet · 2% creator tax</small></div><code data-vr="vault">0xF939657D35a4dEd2fe018f42b5f47DAc6dF4C52B</code><span class="ver__a" data-vra="vault"><a class="chip" href="https://robinhoodchain.blockscout.com/address/0xF939657D35a4dEd2fe018f42b5f47DAc6dF4C52B" target="_blank" rel="noopener">Explorer ↗</a></span></div>
+    <div><div><b>Deployer</b><small>Same wallet as the Cat Vault</small></div><code data-vr="deployer">0xF939657D35a4dEd2fe018f42b5f47DAc6dF4C52B</code><span class="ver__a" data-vra="deployer"><a class="chip" href="https://robinhoodchain.blockscout.com/address/0xF939657D35a4dEd2fe018f42b5f47DAc6dF4C52B" target="_blank" rel="noopener">Explorer ↗</a></span></div>
+    <div><div><b>ANT</b><small>Stock token the Radar tracks</small></div><code>0xbbb6c29bcc3a1028a2b54310df73f4f7a3bcb373</code><span class="ver__a"><a class="chip" href="https://robinhoodchain.blockscout.com/token/0xbbb6c29bcc3a1028a2b54310df73f4f7a3bcb373" target="_blank" rel="noopener">Explorer ↗</a><button class="chip" type="button" data-copy="0xbbb6c29bcc3a1028a2b54310df73f4f7a3bcb373"><span data-lbl>Copy</span></button></span></div>
     <div><div><b>Robinhood Chain</b><small>Network</small></div><code>Chain ID 4663 · RPC robinhood-rpc.publicnode.com</code><span class="ver__a"><a class="chip" href="https://robinhoodchain.blockscout.com" target="_blank" rel="noopener">Explorer ↗</a></span></div>
     <div><div><b>Buy link</b><small>The only one</small></div><code>ponsfamily.com/launchpad/&lt;CA&gt;</code><span class="ver__a"><a class="chip" data-link="pons" href="#">Pons ↗</a></span></div>
-    <div><div><b>Source code</b><small>Site, radar, MCP, game</small></div><code data-vr="gh">Published on GitHub before launch</code><span class="ver__a"><a class="chip" data-link="github" href="#">GitHub ↗</a></span></div>
+    <div><div><b>Source code</b><small>Site, radar, MCP, game</small></div><code data-vr="gh">github.com/antponette/antponette</code><span class="ver__a"><a class="chip" data-link="github" href="#">GitHub ↗</a></span></div>
   </div>
 </div></section>
 
 <section class="sec" id="pons"><div class="wrap">
   <div class="sh">
     <div><div class="mono n">02 · Pons settings, live</div><h2 class="h2">Read from Pons,<br><span class="g">not typed by us.</span></h2></div>
-    <p class="rv">Fetched now from <code style="font-family:var(--mono);font-size:12.5px">ponsfamily.com/api/launches/&lt;token&gt;</code> through this site's <a class="jade" href="/docs/api#payouts">/api/payouts</a>. Before launch it reads a live example so you can see the same mechanism working.</p>
+    <p class="rv">Fetched now from <code style="font-family:var(--mono);font-size:12.5px">ponsfamily.com/api/launches/&lt;token&gt;</code> through this site's <a class="jade" href="/docs/api#pons">/api/pons</a> and compared with what this site says: quote ETH, fees recipient Creator, 2% creator tax to the Cat Vault.</p>
   </div>
   <div class="card rv" data-pons>
-    <div class="card__h"><span class="mono" data-ps="title">Pons launch settings</span><span class="ex" data-ps="ex" hidden>Example · Clawd</span></div>
-    <p class="fine" data-ps="note" hidden style="margin:-4px 0 12px">EXAMPLE — how Pons holder payouts look (Clawd), another ANT-paired Pons token. Its creator tax differs; $ANTPONETTE launches with 290 bps.</p>
+    <div class="card__h"><span class="mono" data-ps="title">Pons launch settings · $ANTPONETTE</span></div>
     <div class="ptable">
       <div><span>Fees recipient</span><b data-ps="recipient">—</b><i data-ps="recipientOk"></i></div>
       <div><span>Creator tax</span><b data-ps="tax">—</b><i data-ps="taxOk"></i></div>
       <div><span>Quote token</span><b data-ps="quote">—</b><i data-ps="quoteOk"></i></div>
       <div><span>Creator recipient</span><b data-ps="creator">—</b><i data-ps="creatorOk"></i></div>
-      <div><span>Payouts so far</span><b data-ps="payouts">—</b><i></i></div>
+      <div><span>Pons protocol</span><b data-ps="protocol">—</b><i></i></div>
       <div><span>Stage</span><b data-ps="stage">—</b><i></i></div>
     </div>
     <p class="note" data-ps="src">Loading…</p>
@@ -59,7 +57,7 @@ modules: /assets/js/verify.js
   </div>
   <div class="method">
     <div class="card rv"><span class="mono lab">Pools, prices, volume</span><h3>DexScreener + GeckoTerminal</h3><p>ANT pairs on Robinhood Chain from DexScreener's pair API and GeckoTerminal's pool lists, within their public rate limits.</p></div>
-    <div class="card rv"><span class="mono lab">Pons launches</span><h3>Pons API</h3><p>Stage, quote token, creator tax, fees recipient, payout count and every holder payout, from ponsfamily.com.</p></div>
+    <div class="card rv"><span class="mono lab">Pons launches</span><h3>Pons API</h3><p>Stage, quote token, creator tax, fees recipient and creator recipient, from ponsfamily.com. Radar rows also show other Pons tokens' settings.</p></div>
     <div class="card rv"><span class="mono lab">Balances</span><h3>Robinhood Chain RPC</h3><p>Vault and wallet balances straight from the chain through publicnode and drpc. Explorer history from Blockscout, loaded by your browser.</p></div>
     <div class="card rv"><span class="mono lab">Health read</span><h3>Six fixed rules</h3><p>Dead, Rug watch, Hot, Quiet, Thin, Steady: the first rule that matches wins. <a class="jade" href="/radar#method">Every threshold is listed</a>.</p></div>
     <div class="card rv"><span class="mono lab">AI agents</span><h3>MCP server</h3><p>The same data as read-only tools at <code>/api/mcp</code> for any MCP client. <a class="jade" href="/docs/mcp">Setup</a>.</p></div>

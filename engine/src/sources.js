@@ -126,7 +126,7 @@ async function ponsLaunch(addr) {
   if (!j || j._status || !j.address) return null;
   const f = j.fees || {}, q = j.quote || {};
   return {
-    token: String(j.address).toLowerCase(), name: cleanStr(j.name, 60), symbol: cleanStr(j.symbol, 24), stage: cleanStr(j.stage, 20),
+    token: String(j.address).toLowerCase(), name: cleanStr(j.name, 60), symbol: cleanStr(j.symbol, 24), stage: cleanStr(j.stage, 20), protocol: cleanStr(j.protocol, 8),
     quote: cleanStr(q.symbol, 12), quoteAddr: lowAddr(q.address || ''), creatorTaxBps: num(j.creatorTaxBps),
     progress: num(j.progress), priceUsd: num(j.priceUsd), mcap: num(j.marketCapUsd), volLifetime: num(j.volumeUsd), trades: num(j.tradeCount),
     created: num(j.createdAt), lastTrade: num(j.lastTradeAt), supply: num(j.totalSupply), deployer: lowAddr(j.deployer || ''),
@@ -136,12 +136,6 @@ async function ponsLaunch(addr) {
     socials: { x: cleanStr((j.socials || {}).twitter, 120), telegram: cleanStr((j.socials || {}).telegram, 120), website: cleanStr((j.socials || {}).website, 120) },
     t: nowS(),
   };
-}
-async function ponsPayouts(addr) {
-  const j = await getJson(`${PONS_API}/${addr}?view=payouts`);
-  if (!Array.isArray(j)) return null;
-  return j.slice(0, 50).map((x) => ({ to: cleanStr(x.to, 20), ant: num(x.quoteAmount), usd: num(x.quoteUsd), at: num(x.timestamp),
-    tx: typeof x.txHash === 'string' && /^0x[0-9a-fA-F]{64}$/.test(x.txHash) ? x.txHash.toLowerCase() : null }));
 }
 async function ponsCandles(addr, interval = '1h') {
   const j = await getJson(`${PONS_API}/${addr}?view=candles&interval=${interval}`);

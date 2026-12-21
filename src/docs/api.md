@@ -2,7 +2,7 @@
 title: API reference
 nav: API
 order: 2
-description: Free, read-only JSON API for the ANT Radar, ANT price, Pons holder payouts, the Cat Vault and the game board.
+description: Free, read-only JSON API for the ANT Radar, ANT price, $ANTPONETTE Pons settings, the Cat Vault and the game board.
 lead: Free, read-only JSON over HTTPS. No key, CORS open, about 240 requests a minute per IP. Base URL `https://antponette.family`.
 ---
 ## Overview
@@ -12,8 +12,8 @@ lead: Free, read-only JSON over HTTPS. No key, CORS open, about 240 requests a m
 | GET | `/api/radar` | Every ANT-paired token with health reads |
 | GET | `/api/pair/<address>` | One token or pool in detail |
 | GET | `/api/ant` | ANT price, volume, liquidity |
-| GET | `/api/payouts` | Pons holder payouts in ANT |
-| GET | `/api/vault` | Cat Vault balances and team wallets |
+| GET | `/api/pons` | $ANTPONETTE Pons launch settings, read live |
+| GET | `/api/vault` | Cat Vault balances and Pons check |
 | GET | `/api/config` | Public addresses and settings |
 | GET | `/api/game/top` | This week's Top paws |
 | GET | `/api/status` | Engine health |
@@ -50,23 +50,21 @@ curl -s "https://antponette.family/api/pair/0x3ddeea73a656cb789d5cd70f292071b14e
 
 `GET /api/ant` returns the ANT stock token's USD price from its deepest USDG pool, 24 h change, 24 h volume and liquidity across its non-meme legs (ANT/USDG, ANT/WETH and similar), and the 24 h volume of ANT-paired memes.
 
-## Payouts
+## Pons
 
-`GET /api/payouts` returns Pons holder payouts for $ANTPONETTE: settings (`recipient`, `creatorTaxBps`, `creatorRecipient`, `distributor`), totals, the last 24 h, the average of the last 10 payouts and the 20 most recent payouts with transaction hashes.
-
-Before the $ANTPONETTE contract exists it returns Clawd, another ANT-paired Pons token, with `"example": true` and the label "EXAMPLE — how Pons holder payouts look (Clawd)". Pass `?token=0x…` to read any Pons token.
+`GET /api/pons` returns the $ANTPONETTE launch as Pons reports it: `token` (protocol, stage, quote, price, supply, deployer), `settings` (`recipient`, `creatorTaxBps`, `creatorRecipient`, `distributor`), `holderPayouts` and, for $ANTPONETTE, `expected` and `checks` against the site's `config.js` (quote ETH, fees recipient creator, 200 bps, creator recipient = Cat Vault). Pass `?token=0x…` to read any Pons token. The old path `/api/payouts` answers the same.
 
 ```bash
-curl -s "https://antponette.family/api/payouts"
+curl -s "https://antponette.family/api/pons"
 ```
 
 ## Vault
 
-`GET /api/vault` returns the Cat Vault address with ETH, ANT and $ANTPONETTE balances read from the chain, the team wallets, and after launch a check that the Pons creator recipient equals the vault. Before the vault is published it returns `"set": false`.
+`GET /api/vault` returns the Cat Vault address (the deployer and Pons creator recipient) with ETH, ANT and $ANTPONETTE balances read from the chain, the creator tax, and a check of the live Pons settings (creator recipient, creator tax, fees recipient, quote).
 
 ## Config
 
-`GET /api/config` returns the chain id, token contract (null before launch), buy link, vault, team wallets, the ANT address and the explorer. It mirrors the site's `config.js`.
+`GET /api/config` returns the chain id, token contract, buy link, quote token, vault, creator tax, fees recipient, team wallets, the ANT address and the explorer. It mirrors the site's `config.js`.
 
 ## Game
 

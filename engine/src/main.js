@@ -15,7 +15,7 @@ async function route(request, env, ctx) {
   if (path === '/api/radar/suggest' && m === 'POST') return J(await suggestPools(env, request, await readJson(request)));
   if (path.startsWith('/api/pair/') && m === 'GET') return J(await pairDetail(env, ctx, decodeURIComponent(path.slice(10))), 200, EDGE(15));
   if (path === '/api/ant' && m === 'GET') return J(await antView(env, ctx), 200, EDGE(30));
-  if (path === '/api/payouts' && m === 'GET') return J(await payoutsView(env, url.searchParams.get('token')), 200, EDGE(60));
+  if ((path === '/api/pons' || path === '/api/payouts') && m === 'GET') return J(await ponsView(env, url.searchParams.get('token')), 200, EDGE(60));   // /api/payouts: old name, same answer
   if (path === '/api/vault' && m === 'GET') return J(await vaultView(env), 200, EDGE(20));
   if (path === '/api/config' && m === 'GET') return J(await publicConfig(env), 200, EDGE(30));
   if (path === '/api/game/session' && m === 'POST') return J(await gameSession(env, request));

@@ -1,17 +1,17 @@
 # Antponette ($ANTPONETTE)
 
-> The cat that only holds ANT. A cat meme on Robinhood Chain (chain id 4663), launched on Pons and paired with ANT, the Robinhood stock token for Anthropic, PBC. Pons pays holders their share of trading fees in ANT; the 2.9% creator tax goes to the public Cat Vault (the project's own wallet, which funds the team and the build). The ANT Radar tracks every meme paired with ANT with a documented health read. Independent meme. Not affiliated with Anthropic, Robinhood or Pons.
+> The cat that only holds ANT (mascot flavour). A cat meme token on Robinhood Chain (chain id 4663), launched on Pons and paired with ETH. The Pons launch sets fees recipient to creator with a 2% creator tax: the fee goes to the Cat Vault, 0xF939657D35a4dEd2fe018f42b5f47DAc6dF4C52B, the deployer and the project's own public wallet (it funds the team and the build). There are no holder payouts. The free ANT Radar tracks every meme paired with ANT, the Robinhood stock token for Anthropic, PBC, with a documented health read. Independent meme. Not affiliated with Anthropic, Robinhood or Pons.
 
-The contract address is shown only in the hero of https://antponette.family/ (before launch it reads "CA coming soon"; on launch day it shows the launch time in UTC). Buy links always go to https://ponsfamily.com/launchpad/<contract address>. All times are UTC.
+The contract address is shown only in the hero of https://antponette.family/. Buy links always go to https://ponsfamily.com/launchpad/<contract address>. All times are UTC.
 
 ## Pages
 
-- [Home](https://antponette.family/): hero with the contract address, live numbers, Cat Vault, ANT Radar, Paw payouts, the coin, the game, roadmap, verify
+- [Home](https://antponette.family/): hero with the contract address, live numbers, Cat Vault, ANT Radar, the coin, the game, roadmap, verify
 - [ANT Radar](https://antponette.family/radar): every token paired with ANT on Robinhood Chain, with the health-read method
-- [Dashboard](https://antponette.family/app): connect a wallet (address only) for $ANTPONETTE balance, estimated ANT per payout, ANT balance, Paw check and game best
-- [Cat Vault](https://antponette.family/vault): creator wallet balances, every move, Paw payouts
+- [Dashboard](https://antponette.family/app): connect a wallet (address only) for $ANTPONETTE balance, share and value, ANT and ETH balances, Paw check and game best
+- [Cat Vault](https://antponette.family/vault): creator wallet, live ETH balance, every move, Pons settings check
 - [Catch the ant](https://antponette.family/game): 30-second browser game with weekly Top paws (UTC weeks)
-- [Token](https://antponette.family/token): how to buy on Pons, fee flows, FAQ
+- [Token](https://antponette.family/token): how to buy on Pons, where the fee goes, FAQ
 - [Verify](https://antponette.family/verify): every address, live Pons settings, copy-paste API calls, data sources
 - [Roadmap](https://antponette.family/roadmap): phases with LIVE / NEXT / PLANNED labels
 
@@ -20,7 +20,7 @@ The contract address is shown only in the hero of https://antponette.family/ (be
 - GET https://antponette.family/api/radar?filter=all|new|hot|steady|thin|quiet|rug|dead|pons|payouts&sort=volume|liquidity|fdv|age|change|holders&q=&limit=
 - GET https://antponette.family/api/pair/<token or pool address>
 - GET https://antponette.family/api/ant
-- GET https://antponette.family/api/payouts[?token=<Pons token>]
+- GET https://antponette.family/api/pons[?token=<Pons token>]
 - GET https://antponette.family/api/vault
 - GET https://antponette.family/api/game/top
-- POST https://antponette.family/api/mcp (MCP, Streamable HTTP, JSON-RPC 2.0; tools: ant_radar, pair_health, ant_price, paw_payouts, cat_vault)
+- POST https://antponette.family/api/mcp (MCP, Streamable HTTP, JSON-RPC 2.0; tools: ant_radar, pair_health, ant_price, pons_settings, cat_vault)

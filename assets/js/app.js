@@ -1,4 +1,4 @@
-/* Antponette · /app dashboard: connect (wallet.js) or check any address, then read balances, share, payout estimate,
+/* Antponette · /app dashboard: connect (wallet.js) or check any address, then read balances, share, value at the Pons price,
    Paw check (Multicall over every token on the ANT Radar) and the game best. All reads are public; nothing is signed. */
 import { $, $$, esc, F, api, cfg, ADDR, EXPLORER, copy, toast } from './core.js';
 import { options, connect, disconnect, restore, switchChain, onWallet, onChain, mobile } from './wallet.js';
@@ -7,7 +7,7 @@ import { chip } from './radar-ui.js';
 
 const d = (k) => $(`[data-d="${k}"]`);
 const view = { addr: null, mine: false };
-let radar = null, payouts = null, readSeq = 0;
+let radar = null, pons = null, readSeq = 0;
 
 // ---------------- connect view ----------------
 function paintWallets() {
@@ -94,9 +94,9 @@ async function loadRadar() {
   const r = await api('/api/radar?limit=300', { key: 'app-radar', any: true });
   r._at = Date.now(); radar = r; return r;
 }
-async function loadPayouts() {
-  try { payouts = await api('/api/payouts', { key: 'app-pay', any: true }); } catch (e) { payouts = null; }
-  return payouts;
+async function loadPons() {
+  try { pons = await api('/api/pons', { key: 'app-pons', any: true }); } catch (e) { pons = null; }
+  return pons;
 }
 
 async function read() {
@@ -136,16 +136,15 @@ async function read() {
     d('balp').textContent = bal ? 'Held by this address right now' : 'Nothing yet. Buy on Pons from the homepage hero.';
     d('share').textContent = share == null ? '—' : (share >= 0.01 ? share.toFixed(3) : share > 0 ? share.toExponential(2) : '0') + '%';
     d('sharep').textContent = sup ? 'Of ' + F.n(sup, 0) + ' total supply (pools included)' : 'Your balance ÷ total supply';
-    const p = await loadPayouts();
+    const p = await loadPons();
     if (me !== readSeq) return;
-    const avg = p && !p.example && p.window ? p.window.avgAntLast10 : null;
-    if (share == null) { d('est').textContent = '—'; }
-    else if (avg == null) { d('est').textContent = 'Soon'; d('estp').textContent = 'Starts after the first Pons payouts. Your share × the average of the last 10.'; }
-    else { d('est').innerHTML = '≈ ' + esc(F.tok(avg * share / 100, 6)) + '<small>ANT</small>'; d('estp').textContent = 'Your share × ' + F.tok(avg, 4) + ' ANT (average of the last 10 payouts). Pons decides the real split.'; }
+    const px = p && p.token ? p.token.priceUsd : null;
+    if (bal == null || px == null) { d('est').textContent = '—'; d('estp').textContent = 'Your balance × the latest Pons price'; }
+    else { d('est').textContent = '≈ ' + F.usd(bal * px); d('estp').textContent = 'At ' + F.price(px) + ' per $ANTPONETTE on Pons'; }
   } else {
-    d('bal').textContent = 'At launch'; d('balp').textContent = 'The contract goes live on Pons; this tile switches on by itself.';
-    d('share').textContent = '—'; d('sharep').textContent = 'Your balance ÷ total supply, from launch';
-    d('est').textContent = '—'; d('estp').textContent = 'From launch: your share × the average of the last 10 Pons payouts.';
+    d('bal').textContent = '—'; d('balp').textContent = 'Read from the token contract';
+    d('share').textContent = '—'; d('sharep').textContent = 'Your balance ÷ total supply';
+    d('est').textContent = '—'; d('estp').textContent = 'Your balance × the latest Pons price';
   }
   paintPaw(memes, res.slice(base), rad);
 }

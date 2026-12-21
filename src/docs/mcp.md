@@ -2,7 +2,7 @@
 title: MCP server
 nav: MCP
 order: 3
-description: Read-only MCP server for AI agents and assistants: ANT Radar, pair health, ANT price, Paw payouts and the Cat Vault.
+description: Read-only MCP server for AI agents and assistants: ANT Radar, pair health, ANT price, $ANTPONETTE Pons settings and the Cat Vault.
 lead: Give any MCP-capable AI agent live, read-only access to the ANT Radar. Streamable HTTP at `https://antponette.family/api/mcp`, no key.
 ---
 ## Endpoint
@@ -19,13 +19,13 @@ lead: Give any MCP-capable AI agent live, read-only access to the ANT Radar. Str
 
 | Tool | What it answers |
 | --- | --- |
-| `ant_radar` | Every token paired with ANT, filtered and sorted: `filter` (all, new, hot, steady, thin, quiet, rug_watch, dead, pons, payouts), `sort`, `query`, `limit` |
+| `ant_radar` | Every token paired with ANT, filtered and sorted: `filter` (all, new, hot, steady, thin, quiet, rug_watch, dead, pons, payouts = Pons tokens that pay their holders in ANT), `sort`, `query`, `limit` |
 | `pair_health` | Health read for one token or pool with the exact reasons: `address` |
 | `ant_price` | ANT price, 24 h volume and liquidity |
-| `paw_payouts` | Pons holder payouts in ANT: optional `token` |
-| `cat_vault` | The Cat Vault's live balances and the team wallets |
+| `pons_settings` | Pons launch settings read live (quote, fees recipient, creator tax, creator recipient): optional `token`, default $ANTPONETTE |
+| `cat_vault` | The Cat Vault's live balances and the Pons settings check |
 
-Example prompts: "Which ANT pairs are on Rug watch right now?", "Is 0x… healthy?", "How much ANT has $ANTPONETTE paid holders so far?"
+Example prompts: "Which ANT pairs are on Rug watch right now?", "Is 0x… healthy?", "How much ETH is in the Antponette Cat Vault?"
 
 ## Cursor
 
