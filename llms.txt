@@ -1,6 +1,6 @@
 # Antponette ($ANTPONETTE)
 
-> The cat that only holds ANT. A cat meme on Robinhood Chain (chain id 4663), launched on Pons and paired with ANT, the Robinhood stock token for Anthropic, PBC. Pons pays holders their share of trading fees in ANT; the 2% creator tax goes to the public Cat Vault (the project's own wallet, which funds the team and the build). The ANT Radar tracks every meme paired with ANT with a documented health read. Independent meme. Not affiliated with Anthropic, Robinhood or Pons.
+> The cat that only holds ANT. A cat meme on Robinhood Chain (chain id 4663), launched on Pons and paired with ANT, the Robinhood stock token for Anthropic, PBC. Pons pays holders their share of trading fees in ANT; the 2.9% creator tax goes to the public Cat Vault (the project's own wallet, which funds the team and the build). The ANT Radar tracks every meme paired with ANT with a documented health read. Independent meme. Not affiliated with Anthropic, Robinhood or Pons.
 
 The contract address is shown only in the hero of https://antponette.family/ (before launch it reads "CA coming soon"; on launch day it shows the launch time in UTC). Buy links always go to https://ponsfamily.com/launchpad/<contract address>. All times are UTC.
 

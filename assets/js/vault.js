@@ -17,9 +17,10 @@ function paint(v) {
   if (!v || !v.set || !v.pons) return;
   const p = v.pons;
   const line = (ok, text, val) => `<li><span class="${ok ? 'jade' : 'dn'}">${ok ? '✓' : '✕'}</span> ${text} <b class="${ok ? '' : 'dn'}">${esc(val)}</b></li>`;
-  const okAll = p.matchesVault && p.creatorTaxBps === 200 && p.recipient === 'holders';
+  const tx = cfg().creatorTaxBps;
+  const okAll = p.matchesVault && p.creatorTaxBps === tx && p.recipient === 'holders';
   list.innerHTML = line(p.matchesVault, 'Pons creator recipient = Cat Vault', p.creatorRecipient ? F.short(p.creatorRecipient) : '—')
-    + line(p.creatorTaxBps === 200, 'Creator tax = 200 bps (2%)', p.creatorTaxBps != null ? p.creatorTaxBps + ' bps' : '—')
+    + line(p.creatorTaxBps === tx, `Creator tax = ${tx} bps (${tx / 100}%)`, p.creatorTaxBps != null ? p.creatorTaxBps + ' bps' : '—')
     + line(p.recipient === 'holders', 'Fees recipient = Holders', p.recipient || '—');
   chipEl.textContent = okAll ? '● All match' : '● Mismatch'; chipEl.className = 'chip ' + (okAll ? 'j' : 'chip--rug');
 }

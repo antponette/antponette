@@ -4,13 +4,15 @@
    Key points + depth/masks come from tools/living_prep.py (brand/living/features.json). */
 
 const V2 = (p) => `vec2(${(+p[0]).toFixed(1)},${(+p[1]).toFixed(1)})`;
+const EYE = (e) => `s = eye(s, ${V2(e.c)}, ${V2(e.r)}, ${V2(e.lid.c)}, ${V2(e.lid.ab)}, ${(+e.lid.a).toFixed(4)}, shade, lid);`;
 const ARR = (pts) => `vec2[${pts.length}](${pts.map(V2).join(',')})`;
 
 // ---------------- scene specs (art pixel coordinates) ----------------
 const HERO = {
   art: [1536, 960],
   crops: { 'hero-m-720': [560, 0, 900, 960] },          // mobile source = crop of the art (images.py)
-  eyes: [{ c: [906, 278], r: [25, 22] }, { c: [1030, 276], r: [29, 22] }],
+  eyes: [{ c: [906, 278], r: [25, 22], lid: { c: [903.5, 274.8], ab: [29.5, 26.4], a: .5 } },
+         { c: [1030, 276], r: [29, 22], lid: { c: [1028, 275.2], ab: [42.5, 25.3], a: -.347 } }],
   head: { c: [985, 225], r: [230, 215], nose: [942, 352], neck: [990, 430] },
   ears: [{ base: [884, 188], tip: [822, 64] }, { base: [1112, 190], tip: [1160, 55] }],
   whiskers: [{ root: [915, 372], dir: -1, len: 150 }, { root: [976, 376], dir: 1, len: 200 }],
@@ -27,7 +29,8 @@ const HERO = {
 const VAULT = {
   art: [1280, 1024],
   crops: {},
-  eyes: [{ c: [583, 248], r: [22, 17] }, { c: [681, 246], r: [21, 16.5] }],
+  eyes: [{ c: [583, 248], r: [22, 17], lid: { c: [583, 249], ab: [25.5, 18], a: .505 } },
+         { c: [681, 246], r: [21, 16.5], lid: { c: [682, 245.5], ab: [24.5, 18.5], a: -.19 } }],
   flame: { base: [202, 188], tip: [200, 104], core: [201, 152] },
   halo: [200, 160],
 };
@@ -50,30 +53,40 @@ vec3 img(vec2 p){ vec2 uv = (p - uCrop.xy) / uCrop.zw; return texture(uImg, clam
 vec3 dat(vec2 p){ return uHasData > .5 ? texture(uData, p / ART).rgb : vec3(.4, 0., 0.); }
 float edgeF(vec2 p){ vec2 a = p - uCrop.xy, b = uCrop.xy + uCrop.zw - p; return smoothstep(0., 42., min(min(a.x, a.y), min(b.x, b.y))); }
 float lum(vec3 c){ return dot(c, vec3(.2126, .7152, .0722)); }
-// eyelids + gaze. A blink slides a sheet of the fur above the eye down from the brow fold (no stretching),
-// the lower lid rises a little, and the lids meet in a soft lash line. Lid colour is cross-faded in main().
-vec2 eye(vec2 s, vec2 c, vec2 r, inout float shade, inout vec3 lid){
-  vec2 R = r * vec2(1.16, 1.12);
-  vec2 q = (s - c) / R;
-  s -= uLook * 1.7 * (1. - smoothstep(.42, .9, length((s - c) / r)));
-  if (uBlink > .002 && abs(q.x) < 1. && abs(q.y) < 1.5){
-    float hc = sqrt(1. - q.x * q.x);
-    float top = -hc, bot = hc, meet = mix(top, bot, .72);
-    float U = mix(top, meet, uBlink), D = mix(bot, meet, uBlink);
-    float y = q.y, on = smoothstep(0., .25, uBlink), xf = 1. - smoothstep(.78, .98, abs(q.x));
-    if (y < meet){
-      // the sheet comes from above the painted rim (gap .34) so no eye outline is copied onto the lid
-      float w = xf * smoothstep(top - .09, top + .05, y) * (1. - smoothstep(U - .015, U + .03, y));
-      if (w > lid.z) lid = vec3(0., -(U - top + .34 * on) * R.y, w);
-      shade += on * w * (.06 + .16 * exp(-pow((y - top) / .1, 2.)));
-    } else {
-      float w = xf * smoothstep(D - .03, D + .015, y) * (1. - smoothstep(bot - .05, bot + .09, y));
-      if (w > lid.z) lid = vec3(0., (bot - D + .5 * on) * R.y, w);
-      shade += on * w * .05;
+// eyelids + gaze. Each eye has a lid frame fitted to the painted eye, dark rim included (centre, half-axes, tilt of
+// the corner line). A blink brings down an opaque upper lid (fur mirrored from above the brow fold, so the fold leaves no seam) and
+// lifts a short lower lid; both margins are crisp dark lines, and shut they meet in one thin, gently curved seam.
+// Gaze (c, r) only shifts the iris + highlight; the lid samples the un-shifted fur.
+vec2 eye(vec2 s, vec2 c, vec2 r, vec2 ec, vec2 ab, float ang, inout float shade, inout vec3 lid){
+  vec2 g = uLook * 1.7 * (1. - smoothstep(.42, .9, length((s - c) / r)));
+  if (uBlink > .002){
+    vec2 q = R2(s - ec, -ang) / ab;
+    if (abs(q.x) < 1. && abs(q.y) < 1.6){
+      float px = 1. / ab.y;                                   // one art pixel in lid units
+      float hc = sqrt(1. - q.x * q.x), top = -hc, bot = hc, meet = mix(top, bot, .64);
+      float b = uBlink, on = smoothstep(0., .2, b), shut = smoothstep(.8, 1., b);
+      float U = mix(top, meet, b), D = mix(bot, meet, b), y = q.y, w, off;
+      if (y < .5 * (U + D)){
+        float e = U + 1.2 * px * shut;                        // when shut the lids overlap: no gap at the seam
+        w = smoothstep(top - .12, top + .015, y) * (1. - smoothstep(e - .8 * px, e + .8 * px, y));
+        off = 2. * (top - y) - .03;                           // lid fur = the fur above, mirrored at the brow fold: no seam there
+        shade += on * w * (.015 + .07 * smoothstep(.25, 1., (y - top) / max(meet - top, .01)));   // rounder toward the margin
+      } else {
+        float e = D - 1.2 * px * shut;
+        w = smoothstep(e - .8 * px, e + .8 * px, y) * (1. - smoothstep(bot - .015, bot + .12, y));
+        off = 2. * (bot - y) + .03;
+        shade += on * w * (.01 + .05 * smoothstep(.25, 1., (bot - y) / max(bot - meet, .01)));
+      }
+      if (w > lid.z) lid = vec3(R2(vec2(0., off * ab.y), ang) + g, w);
+      // lid margins: crisp dark lines (the upper one a little fuller mid-lid), one seam when shut
+      float dU = (y - U) * ab.y, dD = (y - D) * ab.y;
+      float line = max(exp(-pow((dU + .6) / (.85 + .45 * hc), 2.)) * smoothstep(2. * px, 6. * px, U - top), .6 * exp(-pow((dD - .55) / .75, 2.)) * smoothstep(1. * px, 4. * px, bot - D));
+      // a margin only shows once it has left the fold / passed the painted rim (no dark arc on the brow at blink start)
+      float tip = (1. - smoothstep(.88, 1., abs(q.x))) * smoothstep(2. * px, 6. * px, max(U - top, bot - D));
+      shade += tip * (.44 * line + .1 * (1. - shut) * smoothstep(0., .8, dU) * exp(-max(dU, 0.) / 2.) * step(y, D));
     }
-    shade += on * .42 * exp(-pow((y - U) / (.05 + .04 * uBlink), 2.)) * xf;
   }
-  return s;
+  return s - g;
 }
 `;
 
@@ -151,7 +164,7 @@ void main(){
       s.y -= a * u * u * w;
     }`).join('\n    ')}
     // 6 · eyes
-    ${S.eyes.map((e) => `s = eye(s, ${V2(e.c)}, ${V2(e.r)}, shade, lid);`).join('\n    ')}
+    ${S.eyes.map(EYE).join('\n    ')}
   }
   // 7 · the golden ant
   float glint = 0.;
@@ -194,7 +207,7 @@ void main(){
   vec2 p = vUv * uMap.xy + uMap.zw;
   vec2 s = p;
   float shade = 0.; vec3 lid = vec3(0.);
-  ${S.eyes.map((e) => `s = eye(s, ${V2(e.c)}, ${V2(e.r)}, shade, lid);`).join('\n  ')}
+  ${S.eyes.map(EYE).join('\n  ')}
   // candle flame: sways more toward the tip, stretches when it flares
   vec2 fb = ${V2(S.flame.base)}, ft = ${V2(S.flame.tip)};
   float u = (fb.y - s.y) / (fb.y - ft.y);

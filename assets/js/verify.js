@@ -30,7 +30,8 @@ async function pons() {
     if (d.pending) { P('src').textContent = 'Pons has not indexed $ANTPONETTE yet. This fills in as soon as it does.'; return; }
     P('recipient').textContent = s.recipient || '—'; ok('recipientOk', s.recipient ? s.recipient === 'holders' : null, 'expected: holders');
     P('tax').textContent = s.creatorTaxBps != null ? s.creatorTaxBps + ' bps (' + (s.creatorTaxBps / 100) + '%)' : '—';
-    if (d.example) ok('taxOk', null, '$ANTPONETTE: 200 bps'); else ok('taxOk', s.creatorTaxBps === 200, 'expected: 200 bps');
+    const tx = cfg().creatorTaxBps;
+    if (d.example) ok('taxOk', null, `$ANTPONETTE: ${tx} bps`); else ok('taxOk', s.creatorTaxBps === tx, `expected: ${tx} bps`);
     P('quote').textContent = t.quote || '—'; ok('quoteOk', t.quote ? t.quote === 'ANT' : null, 'expected: ANT');
     P('creator').innerHTML = s.creatorRecipient ? `<a class="jade" href="${EXPLORER()}/address/${esc(s.creatorRecipient)}" target="_blank" rel="noopener">${esc(F.short(s.creatorRecipient))} ↗</a>` : '—';
     const v = cfg().vault;

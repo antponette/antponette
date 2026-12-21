@@ -22,7 +22,7 @@ const MCP_TOOLS = [
     inputSchema: { type: 'object', additionalProperties: false, properties: {
       token: { type: 'string', description: 'Optional Pons token address. Default $ANTPONETTE.' } } } },
   { name: 'cat_vault', title: 'Cat Vault', annotations: RO,
-    description: 'The Cat Vault is the $ANTPONETTE creator wallet that receives the 2% creator tax. Returns its address, live ETH / ANT / $ANTPONETTE balances read from the chain, and the team wallets.',
+    description: 'The Cat Vault is the $ANTPONETTE creator wallet that receives the 2.9% creator tax. Returns its address, live ETH / ANT / $ANTPONETTE balances read from the chain, and the team wallets.',
     inputSchema: { type: 'object', additionalProperties: false, properties: {} } },
 ];
 const compactPair = (r) => ({ symbol: r.symbol, name: r.name, token: r.token, pool: r.pool, dex: r.dex, pools: r.pools, age_hours: r.age_h, fdv_usd: r.fdv,

@@ -42,6 +42,17 @@ export default {
       try { return (await route(request, env, ctx)) || J({ error: { message: 'Not found', code: 'not_found' } }, 404); }
       catch (e) { return errorResponse(e); }
     }
-    return env.ASSETS.fetch(request);
+    const res = await env.ASSETS.fetch(request);
+    const dev = url.hostname.endsWith('.pages.dev') && !res.headers.get('x-robots-tag');   // hash previews etc. are never indexed
+    const cc = res.headers.get('cache-control') || 'public, max-age=0, must-revalidate';
+    const html = (res.headers.get('content-type') || '').startsWith('text/html') && !/no-transform/.test(cc);
+    if (dev || html) {
+      const r2 = new Response(res.body, res);
+      if (dev) r2.headers.set('X-Robots-Tag', 'noindex');
+      // no-transform on pages: the zone must not inject scripts (analytics beacon) that the strict CSP would block anyway
+      if (html) r2.headers.set('Cache-Control', cc + ', no-transform');
+      return r2;
+    }
+    return res;
   },
 };

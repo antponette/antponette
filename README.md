@@ -5,7 +5,7 @@
 Live site: **https://antponette.family**
 
 - **Paw payouts:** Pons pays holders their share of trading fees in ANT.
-- **Cat Vault:** the 2% creator tax goes to the public Cat Vault, the project's own wallet that funds the team and the build. Every move is shown at [/vault](https://antponette.family/vault).
+- **Cat Vault:** the 2.9% creator tax goes to the public Cat Vault, the project's own wallet that funds the team and the build. Every move is shown at [/vault](https://antponette.family/vault).
 - **ANT Radar:** every token paired with ANT on Robinhood Chain, with a documented health read ([/radar](https://antponette.family/radar)).
 - **Dashboard:** connect a wallet, address only, no signature. It shows your balance, estimated ANT per payout and the Paw check ([/app](https://antponette.family/app)).
 - **Catch the ant:** a 30-second browser game with weekly Top paws ([/game](https://antponette.family/game)).

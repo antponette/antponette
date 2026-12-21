@@ -10,7 +10,7 @@ lead: What Antponette is, what each page does, and where every number comes from
 **Antponette ($ANTPONETTE)** is a cat meme on Robinhood Chain, launched on Pons and paired with **ANT**, the Robinhood stock token for Anthropic, PBC. Three things make it more than a picture:
 
 - **Paw payouts.** The Pons launch sets fees recipient to Holders, so Pons' own distributor pays holders their share of trading fees in ANT. Nothing to claim.
-- **The Cat Vault.** The 2% creator tax goes to a public creator wallet. It is the project's own wallet and pays for the team and the build. Every move is posted with its transaction.
+- **The Cat Vault.** The 2.9% creator tax goes to a public creator wallet. It is the project's own wallet and pays for the team and the build. Every move is posted with its transaction.
 - **The ANT Radar.** A free live board of every token paired with ANT, with a health read from fixed public rules.
 
 Independent meme. Not affiliated with Anthropic, Robinhood or Pons.

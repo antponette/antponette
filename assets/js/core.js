@@ -68,7 +68,7 @@ export async function copy(text, btn, label = 'Copied') {
 const SOON = {
   x: ['X is coming soon', 'The official X account goes live here. The button switches on by itself.'],
   telegram: ['Telegram is coming soon', 'The official Telegram goes live here. The button switches on by itself.'],
-  github: ['GitHub is coming soon', 'The source code repository is published here before launch.'],
+  github: ['GitHub is coming soon', 'The public source repository goes live here. The button switches on by itself.'],
   pons: ['$ANTPONETTE is not live yet', 'The contract address appears in the hero of the homepage at launch, together with the Pons link. Nowhere else.'],
 };
 function linkOf(k) { const c = cfg(); if (k === 'pons') return ponsUrl(); return (c.links && c.links[k]) || ''; }
